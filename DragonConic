@@ -1,0 +1,63 @@
+-- DragonHub Logo Button + Menu
+local logoId = "rbxassetid://131427829754984" -- ID logo rồng bạn đưa
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Parent = game.CoreGui
+
+-- Logo nút bật/tắt
+local logoButton = Instance.new("ImageButton")
+logoButton.Size = UDim2.new(0, 80, 0, 80)
+logoButton.Position = UDim2.new(0, 50, 0, 200)
+logoButton.BackgroundTransparency = 1
+logoButton.Image = logoId
+logoButton.Draggable = true
+logoButton.Active = true
+logoButton.Parent = gui
+
+-- Frame menu
+local menu = Instance.new("Frame")
+menu.Size = UDim2.new(0, 250, 0, 300)
+menu.Position = UDim2.new(0, 150, 0, 200)
+menu.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+menu.Visible = false
+menu.Parent = gui
+
+-- Tiêu đề menu
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+title.Text = "🐉 DragonHub"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Parent = menu
+
+-- Toggle menu khi bấm logo
+local open = false
+logoButton.MouseButton1Click:Connect(function()
+	open = not open
+	menu.Visible = open
+end)
+
+-- Ví dụ 1 chức năng Auto Chop (spam click)
+local chopButton = Instance.new("TextButton")
+chopButton.Size = UDim2.new(1, -20, 0, 40)
+chopButton.Position = UDim2.new(0, 10, 0, 60)
+chopButton.Text = "🌲 Auto Chop"
+chopButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+chopButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+chopButton.Parent = menu
+
+local autoChop = false
+chopButton.MouseButton1Click:Connect(function()
+	autoChop = not autoChop
+	chopButton.Text = autoChop and "✅ Auto Chop ON" or "🌲 Auto Chop OFF"
+
+	if autoChop then
+		spawn(function()
+			while autoChop do
+				game:GetService("VirtualUser"):ClickButton1(Vector2.new())
+				wait(0.1) -- spam mỗi 0.1s
+			end
+		end)
+	end
+end)
